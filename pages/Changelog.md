@@ -8,6 +8,8 @@
 
 ### Other topics
 
+- Keep the source-event pagination test deterministic when it runs in December.
+- Update Vitest and its V8 coverage provider to 5.1.2 and resolve the critical cross-spawn advisory in the admin development dependency lockfile.
 - Update the iCalendar parser and WordPress integration tests for Sabre VObject 5.
 - Keep admin type checks and builds compatible with TypeScript 6, including browser key generation.
 - Add the English user guide, a real initial-state Views screenshot, searchable documentation site, documentation build/deployment workflow and maintenance instructions; exclude documentation from release packages.
