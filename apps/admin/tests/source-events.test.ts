@@ -1,6 +1,6 @@
 import { flushPromises, mount } from '@vue/test-utils';
 import { QBtn, Quasar } from 'quasar';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 import SourceEvents from '../src/features/sources/SourceEvents.vue';
 import { createAppI18n } from '../src/i18n';
 
@@ -29,7 +29,13 @@ const data = {
 };
 const global = { plugins: [Quasar, createAppI18n('de_DE')] as never[] };
 beforeEach(() => {
+  // Keep the month-change assertion independent of the current calendar month.
+  vi.useFakeTimers({ toFake: ['Date'] });
+  vi.setSystemTime(new Date('2026-11-15T12:00:00Z'));
   events.mockReset().mockResolvedValue(data);
+});
+afterEach(() => {
+  vi.useRealTimers();
 });
 
 describe('source event preview', () => {
