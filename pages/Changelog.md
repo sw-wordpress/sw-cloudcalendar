@@ -4,14 +4,14 @@
 
 ### Bugs
 
-- Beim Aktualisieren einer Vorlage ohne visuelles Schema wird `schema_json` wieder als SQL-NULL gespeichert, nicht als leerer String.
+- Store `schema_json` as SQL NULL, rather than an empty string, when updating a template without a visual schema.
+- Handle missing iCalendar dates and invalid optional timestamps with Sabre VObject 5, and stop recurrence expansion when the iterator has no current date.
 
 ### Other topics
 
-- Keep the source-event pagination test deterministic when it runs in December.
-- Update Vitest and its V8 coverage provider to 5.1.2 and resolve the critical cross-spawn advisory in the admin development dependency lockfile.
-- Update the iCalendar parser and WordPress integration tests for Sabre VObject 5.
-- Keep admin type checks and builds compatible with TypeScript 6, including browser key generation.
+- Upgrade the iCalendar dependency to Sabre VObject 5 and align the parser, static-analysis stubs and WordPress integration tests.
+- Update admin runtime dependencies, PHP development tools and CI tooling; keep admin type checks and browser key generation compatible with TypeScript 6.
+- Update Vitest and its V8 coverage provider to 5.1.2, resolve the critical cross-spawn advisory in the admin development dependency lockfile, and make the source-event pagination test independent of the current month.
 - Add the English user guide, a real initial-state Views screenshot, searchable documentation site, documentation build/deployment workflow and maintenance instructions; exclude documentation from release packages.
 
 Historical entries below summarise published [GitHub release notes](https://github.com/sw-wordpress/sw-cloudcalendar/releases), not an inferred history of current features. Releases 1.0.0 and 0.8.0 have no release-note body and therefore no invented entries here.
